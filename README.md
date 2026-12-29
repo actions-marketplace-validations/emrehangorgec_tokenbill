@@ -60,8 +60,9 @@ npx tokenbill <session.jsonl>      # deep-dive report for one specific session
 ```
 
 Run it from a project directory and you get the whole project: per-session
-totals, combined categories, and the largest turns across all sessions. Run it anywhere else and it falls back to your most recent
-session. Zero configuration either way.
+totals, combined categories, and the largest turns across all sessions. Run it
+anywhere else and it falls back to your most recent session. Zero configuration
+either way.
 
 Options:
 
@@ -73,12 +74,15 @@ Options:
 --until <date>    include sessions through the end of YYYY-MM-DD (UTC),
                   or the day resolved from 7d or 2w (same as --since)
 --html [file]     shareable single-file HTML report (default: tokenbill-report.html)
+--open            open the --html report in your browser once it is written
 --md [file]       GitHub Markdown report to stdout or a .md file (PR comments, job summaries)
 --top <n>         number of largest turns to show (default 10)
 --budget <usd>    exit 2 if the estimated cost exceeds this amount (for CI; implies --cost)
 --pricing <file>  override the built-in price table with your own JSON (with --cost)
 --redact          hide your prompt text (turns show tool activity instead)
 --no-color        disable colored output (NO_COLOR env also respected)
+-v, --version     show the installed version
+-h, --help        show every option
 ```
 
 ### Share card
@@ -226,7 +230,7 @@ sessions match, the command exits with code 1 and an explanatory message.
 - **Daily trend** - a sparkline and per-day breakdown of the last 14 days (project reports).
 - **With `--cost`** - the same report in API-equivalent dollars: per-model prices with effective dates, cache reads at 0.1×, cache writes at their 5-minute (1.25×) or 1-hour (2×) premium, web searches at $10 per 1,000, dollars saved by the cache and wasted on rebuilds, and a "potential savings" estimate.
 - **Markdown report** - `--md` renders the same report as GitHub tables for PR comments and job summaries.
-- **Shareable HTML report** - `--html` writes the whole report as one self-contained dark-theme HTML file (no external requests, sortable turn table) you can open, screenshot, or send to your team.
+- **Shareable HTML report** - `--html` writes the whole report as one self-contained HTML file (no external requests, sortable turn table, light or dark to match the reader's system) you can open, screenshot, or send to your team.
 
 ## Honest caveats
 
